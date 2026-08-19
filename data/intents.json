@@ -1,16 +1,481 @@
 {
   "intents": [
-    {"tag":"greeting","patterns":["Hi","Hello","Hey","Good morning","Good evening","I need customer support"],"responses":["Hello! I'm the Acme Shop virtual assistant. How can I help with an order, delivery, return, or account today?","Welcome to Acme Shop support. What can I help you with?"]},
-    {"tag":"order_status","patterns":["Where is my order?","Track my order","Order status","Has my package shipped?","When will my order arrive?","I have not received my order"],"responses":["I can help with order tracking. Please enter a demo order number such as ORD-1001. For privacy, do not send payment-card details."]},
-    {"tag":"shipping","patterns":["What are your shipping options?","How much is shipping?","Do you offer express delivery?","Shipping time","Delivery options"],"responses":["Standard delivery is usually 3 to 5 business days. Express delivery is 1 to 2 business days. Delivery times begin after an order is processed."]},
-    {"tag":"return_refund","patterns":["I want to return an item","How do I get a refund?","Return policy","My item is damaged","I received the wrong item","Can I exchange this?"],"responses":["I'm sorry the item did not work out. Returns are accepted within 30 days in unused condition. A support specialist can help with damaged, incorrect, or exchange requests."]},
-    {"tag":"cancel_order","patterns":["Cancel my order","I need to cancel","Stop my order","Can I cancel an order?","Cancel purchase"],"responses":["I can request cancellation only before an order is processed. Please contact a support specialist with your order number; do not include payment details in chat."]},
-    {"tag":"payment","patterns":["My payment failed","Payment problem","Which payment methods do you accept?","I was charged twice","Billing issue","Discount code does not work"],"responses":["For your security, never share a full card number, CVV, or password in chat. We accept major cards and can connect billing issues to a support specialist."]},
-    {"tag":"account","patterns":["I cannot log in","Reset my password","Account problem","Change my email address","Update my account","I forgot my password"],"responses":["You can reset your password from the sign-in page. To protect your account, I cannot view or change account details in this demo chat."]},
-    {"tag":"human_handoff","patterns":["Speak to a person","Talk to an agent","Customer service representative","Human support","I need a manager","Escalate this"],"responses":["I can connect you with a support specialist. Please have your order number ready, but do not share passwords or payment-card information in chat."]},
-    {"tag":"complaint","patterns":["I am unhappy","This is terrible","I want to complain","Bad service","I am frustrated","This is unacceptable"],"responses":["I'm sorry that this has been frustrating. I can help route this to a support specialist so the issue can be reviewed."]},
-    {"tag":"hours","patterns":["What are your hours?","When are you open?","Support hours","Are you open today?","When can I contact support?"],"responses":["Customer support is available Monday through Friday, 9 AM to 5 PM Eastern Time."]},
-    {"tag":"thanks","patterns":["Thanks","Thank you","That was helpful","Thanks a lot"],"responses":["You're welcome! Is there anything else I can help with?","Happy to help!"]},
-    {"tag":"goodbye","patterns":["Bye","Goodbye","See you later","Talk to you soon"],"responses":["Thank you for contacting Acme Shop support. Goodbye!","Take care - we're here if you need more help."]}
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hello",
+        "Hi",
+        "Hey",
+        "Hey there",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "Is anyone available",
+        "I need help",
+        "Can someone assist me",
+        "Hello chatbot",
+        "Hi assistant"
+      ],
+      "responses": [
+        "Hello! How can I assist you today?",
+        "Hi! What can I help you with?"
+      ]
+    },
+
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "Talk to you later",
+        "I am done",
+        "Exit",
+        "Close chat",
+        "Quit",
+        "Thanks goodbye",
+        "Have a nice day"
+      ],
+      "responses": [
+        "Goodbye! Have a great day.",
+        "Thank you for contacting us."
+      ]
+    },
+
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thank you",
+        "Thanks",
+        "Thanks a lot",
+        "I appreciate it",
+        "That was helpful",
+        "Great help",
+        "You helped me",
+        "Thank you so much",
+        "Awesome thanks",
+        "Much appreciated"
+      ],
+      "responses": [
+        "You're welcome!",
+        "Happy to help!"
+      ]
+    },
+
+    {
+      "tag": "bot_info",
+      "patterns": [
+        "Who are you",
+        "What are you",
+        "Tell me about yourself",
+        "Are you a chatbot",
+        "What can you do",
+        "What is your purpose",
+        "How can you help me",
+        "Introduce yourself",
+        "What services do you provide",
+        "Why were you created"
+      ],
+      "responses": [
+        "I am an AI customer service chatbot designed to answer common customer questions."
+      ]
+    },
+
+    {
+      "tag": "create_account",
+      "patterns": [
+        "How do I create an account",
+        "I want to register",
+        "Help me sign up",
+        "Create a new account",
+        "How can I join",
+        "I need a customer account",
+        "Where can I register",
+        "New user registration",
+        "I want to open an account",
+        "Account creation process"
+      ],
+      "responses": [
+        "You can create an account by completing the registration form."
+      ]
+    },
+    {
+  "tag": "login_issue",
+  "patterns": [
+    "I cannot login",
+    "Login is not working",
+    "I cannot access my account",
+    "My sign in failed",
+    "Why can't I log in",
+    "I forgot my username",
+    "My account login has a problem",
+    "I am unable to sign in",
+    "Login error message",
+    "Help me access my account"
+  ],
+  "responses": [
+    "Please check your login details or reset your password if needed."
   ]
+},
+
+{
+  "tag": "password_reset",
+  "patterns": [
+    "Forgot my password",
+    "Reset my password",
+    "I need a password reset",
+    "How can I change my password",
+    "Password recovery help",
+    "I cannot remember my password",
+    "Send me password reset link",
+    "My password expired",
+    "Create a new password",
+    "Password reset instructions"
+  ],
+  "responses": [
+    "You can reset your password using the password recovery option."
+  ]
+},
+
+{
+  "tag": "update_profile",
+  "patterns": [
+    "Update my profile",
+    "Change my account information",
+    "Edit my details",
+    "Update my email address",
+    "Change phone number",
+    "Modify account details",
+    "How do I update my information",
+    "I need to edit my profile",
+    "Change personal details",
+    "Update customer information"
+  ],
+  "responses": [
+    "You can update your profile information from your account settings."
+  ]
+},
+
+{
+  "tag": "order_status",
+  "patterns": [
+    "Where is my order",
+    "Track my order",
+    "Check order status",
+    "When will my order arrive",
+    "Find my package",
+    "Order tracking help",
+    "My delivery is late",
+    "Show shipment status",
+    "Where is my shipment",
+    "I want delivery updates"
+  ],
+  "responses": [
+    "Please provide your order number to check the delivery status."
+  ]
+},
+
+{
+  "tag": "place_order",
+  "patterns": [
+    "How do I place an order",
+    "I want to buy something",
+    "Help me order a product",
+    "How can I purchase",
+    "Where is checkout",
+    "Add product to cart",
+    "Complete my purchase",
+    "How does ordering work",
+    "Make a new order",
+    "Shopping assistance"
+  ],
+  "responses": [
+    "Select your product, add it to your cart, and proceed to checkout."
+  ]
+},
+
+{
+  "tag": "cancel_order",
+  "patterns": [
+    "Cancel my order",
+    "I want to stop my order",
+    "Can I cancel my purchase",
+    "Remove my order",
+    "Cancel shipment",
+    "Undo my order",
+    "I placed an order by mistake",
+    "Stop delivery",
+    "Order cancellation request",
+    "Delete my order"
+  ],
+  "responses": [
+    "You can request cancellation if your order has not been processed."
+  ]
+},
+
+{
+  "tag": "refund_request",
+  "patterns": [
+    "I need a refund",
+    "Request my money back",
+    "Where is my refund",
+    "Refund status",
+    "How do refunds work",
+    "I want reimbursement",
+    "Payment returned",
+    "Refund my purchase",
+    "Check refund progress",
+    "Money back request"
+  ],
+  "responses": [
+    "Please submit your order details to process a refund request."
+  ]
+},
+
+{
+  "tag": "return_product",
+  "patterns": [
+    "I want to return an item",
+    "How do I return a product",
+    "Product return process",
+    "Exchange my item",
+    "Wrong item received",
+    "Damaged product return",
+    "Return policy",
+    "Send item back",
+    "Replace my product",
+    "Need replacement"
+  ],
+  "responses": [
+    "You can request a return through the returns section."
+  ]
+},
+
+{
+  "tag": "shipping_info",
+  "patterns": [
+    "How long is shipping",
+    "Shipping cost",
+    "Delivery charges",
+    "Do you offer free shipping",
+    "Shipping options",
+    "International delivery",
+    "Fast shipping available",
+    "Delivery time",
+    "Shipment information",
+    "How does shipping work"
+  ],
+  "responses": [
+    "Shipping details depend on your location and selected delivery option."
+  ]
+},
+
+{
+  "tag": "payment_issue",
+  "patterns": [
+    "Payment failed",
+    "My card was declined",
+    "Payment problem",
+    "Cannot complete payment",
+    "Transaction failed",
+    "Payment error",
+    "Billing issue",
+    "Why was payment rejected",
+    "Online payment problem",
+    "Checkout payment issue"
+  ],
+  "responses": [
+    "Please verify your payment details or try another payment method."
+  ]
+},
+  {
+  "tag": "billing_question",
+  "patterns": [
+    "I have a billing question",
+    "Why was I charged",
+    "Explain my bill",
+    "Invoice details",
+    "Need billing information",
+    "Unexpected charge",
+    "Check my invoice",
+    "Billing statement help",
+    "Payment receipt",
+    "Where can I find my invoice"
+  ],
+  "responses": [
+    "I can help with billing questions. Please provide your invoice or account details."
+  ]
+},
+
+{
+  "tag": "product_information",
+  "patterns": [
+    "Tell me about your products",
+    "Product details",
+    "What features does this product have",
+    "Product specifications",
+    "I need product information",
+    "Explain this item",
+    "Show product details",
+    "What does this product do",
+    "Product description",
+    "Learn more about products"
+  ],
+  "responses": [
+    "I can help with product information and features."
+  ]
+},
+
+{
+  "tag": "product_availability",
+  "patterns": [
+    "Is this product available",
+    "Is it in stock",
+    "Check product availability",
+    "Do you have this item",
+    "When will this product be available",
+    "Stock information",
+    "Product inventory check",
+    "Is this item currently available",
+    "Available products",
+    "Out of stock item"
+  ],
+  "responses": [
+    "Product availability depends on current inventory."
+  ]
+},
+
+{
+  "tag": "technical_support",
+  "patterns": [
+    "The website is not working",
+    "App is crashing",
+    "Technical problem",
+    "System error",
+    "I found a bug",
+    "Page will not load",
+    "Software issue",
+    "Technical assistance needed",
+    "Application problem",
+    "Website error message"
+  ],
+  "responses": [
+    "Please describe the technical issue and we will assist you."
+  ]
+},
+
+{
+  "tag": "complaint",
+  "patterns": [
+    "I want to make a complaint",
+    "I am unhappy with service",
+    "Bad customer service",
+    "Report a problem",
+    "I had a bad experience",
+    "Service complaint",
+    "I am not satisfied",
+    "File a complaint",
+    "Customer issue",
+    "Poor experience"
+  ],
+  "responses": [
+    "We apologize for the inconvenience. We will work to resolve your issue."
+  ]
+},
+
+{
+  "tag": "contact_support",
+  "patterns": [
+    "How do I contact support",
+    "Talk to customer service",
+    "I need a human agent",
+    "Contact representative",
+    "Support email",
+    "Customer service number",
+    "Speak with someone",
+    "Connect me to support",
+    "Help desk contact",
+    "Reach customer support"
+  ],
+  "responses": [
+    "I can connect you with customer support for further assistance."
+  ]
+},
+
+{
+  "tag": "business_hours",
+  "patterns": [
+    "What are your business hours",
+    "When are you open",
+    "Support working hours",
+    "Office hours",
+    "Opening time",
+    "Closing time",
+    "When can I contact support",
+    "Service availability hours",
+    "Operating schedule",
+    "Customer service hours"
+  ],
+  "responses": [
+    "Our operating hours are available on the support page."
+  ]
+},
+
+{
+  "tag": "security_privacy",
+  "patterns": [
+    "Is my information safe",
+    "Privacy policy",
+    "Account security",
+    "How do you protect data",
+    "Security concern",
+    "Data protection",
+    "My account was hacked",
+    "Suspicious activity",
+    "Privacy information",
+    "Secure my account"
+  ],
+  "responses": [
+    "We take security seriously. Please contact support for account security issues."
+  ]
+},
+
+{
+  "tag": "feedback",
+  "patterns": [
+    "I want to give feedback",
+    "Submit a review",
+    "Leave feedback",
+    "Share my opinion",
+    "Rate your service",
+    "Customer suggestion",
+    "Write a comment",
+    "Feedback form",
+    "Service review",
+    "I have a suggestion"
+  ],
+  "responses": [
+    "Thank you for your feedback. We appreciate your suggestions."
+  ]
+},
+
+{
+  "tag": "fallback",
+  "patterns": [
+    "I need help",
+    "Can you help me",
+    "I have a problem",
+    "I need assistance",
+    "I don't understand",
+    "Something is wrong",
+    "Help please",
+    "I have a question",
+    "Can you assist",
+    "Not sure what to do"
+  ],
+  "responses": [
+    "I'm sorry, I did not understand. Please rephrase your question."
+  ]
+}
+]
 }
