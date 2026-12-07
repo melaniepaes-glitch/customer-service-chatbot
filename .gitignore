@@ -16,5 +16,5 @@ env/
 
 # OS
 .DS_Store
-Thumbs.dbmodels/
+Thumbs.db/
 models/
